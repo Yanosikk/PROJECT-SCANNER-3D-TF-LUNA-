@@ -1,0 +1,13 @@
+{
+  "tilt_offset_deg": 4.83,
+  "tilt_scale": 0.9369,
+  "pan_lag_deg": -0.95,
+  "jakosc": {
+    "rozrzut_plaszczyzn_cm_przed": 4.66,
+    "rozrzut_plaszczyzn_cm_po": 3.11,
+    "odchylka_katow_st_przed": 2.53,
+    "odchylka_katow_st_po": 0.48
+  },
+  "zrodlo": "skan_20261209_2004.csv",
+  "data": "2026-12-09 20:24"
+}
