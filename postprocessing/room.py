@@ -1,14 +1,14 @@
 """Skan z v4_wifi (CSV/PLY) -> zgrubny model pokoju 3D: wymiary, plan z gory, meble jako bryly, model OBJ/PLY.
 
 Uzycie:
-  python pokoj.py skan.csv                 # wynik w folderze skan_pokoj\
-  python pokoj.py skan.ply --pokaz         # + okno 3D (obrot mysza)
-  python pokoj.py skan.csv --kalibruj      # policz kalibracje serwa z tego skanu, zapisz kalibracja.json
-  python pokoj.py skan.csv --siatka        # + siatka mebli z trojkatow (ball pivoting, wymaga open3d)
-  python pokoj.py --demo                   # syntetyczny pelny skan pokoju (test bez skanera)
-  python pokoj.py                          # okno wyboru pliku
+  python room.py scan.csv                 # wynik w folderze scan_pokoj\
+  python room.py scan.ply --pokaz         # + okno 3D (obrot mysza)
+  python room.py scan.csv --kalibruj      # policz kalibracje serwa z tego skanu, zapisz calibration.json
+  python room.py scan.csv --siatka        # + siatka mebli z trojkatow (ball pivoting, wymaga open3d)
+  python room.py --demo                   # syntetyczny pelny skan pokoju (test bez skanera)
+  python room.py                          # okno wyboru pliku
 
-Kroki: kalibracja katow (kalibracja.json) -> punkty niepewne precz -> usuwanie odstajacych (SOR) ->
+Kroki: kalibracja katow (calibration.json) -> punkty niepewne precz -> usuwanie odstajacych (SOR) ->
 podloga / sufit (poziome plaszczyzny), wypoziomowanie -> glowny kierunek scian -> 4 sciany ->
 punkty za scianami = lustra / okna -> prostokat pokoju + wysokosc -> meble: skupiska punktow,
 prostopadlosciany z wymiarami i woksele 5 cm.
@@ -30,7 +30,7 @@ from scipy.spatial import ConvexHull, cKDTree
 THR = 0.05          # odleglosc punktu od plaszczyzny, zeby do niej nalezal [m]
 GHOST_MARGIN = 0.12  # punkty dalej niz tyle za sciana = lustro / okno / blad [m]
 LAT, FWD = 0.0477, 0.0115   # geometria glowicy jak w firmware v4_wifi (Luna z boku osi, soczewka przed osia)
-CALIB_FILE = Path(__file__).with_name("kalibracja.json")
+CALIB_FILE = Path(__file__).with_name("calibration.json")
 NO_CALIB = {"tilt_offset_deg": 0.0, "tilt_scale": 1.0, "pan_lag_deg": 0.0}
 COLORS = {"podloga": (0.55, 0.40, 0.25), "sufit": (0.85, 0.85, 0.90), "sciana": (0.45, 0.60, 0.80),
           "meble": (0.95, 0.60, 0.15), "odbicie": (0.90, 0.15, 0.15)}
@@ -912,8 +912,8 @@ def main():
     ap.add_argument("--pokaz", action="store_true", help="okno 3D na koniec")
     ap.add_argument("--siatka", action="store_true", help="siatka mebli z trojkatow (open3d, ball pivoting)")
     ap.add_argument("--wszystkie", action="store_true", help="nie usuwaj punktow niepewnych")
-    ap.add_argument("--kalibruj", action="store_true", help="policz kalibracje katow z tego skanu i zapisz do kalibracja.json")
-    ap.add_argument("--bez-kalibracji", action="store_true", help="nie stosuj kalibracja.json")
+    ap.add_argument("--kalibruj", action="store_true", help="policz kalibracje katow z tego skanu i zapisz do calibration.json")
+    ap.add_argument("--bez-kalibracji", action="store_true", help="nie stosuj calibration.json")
     ap.add_argument("--demo", action="store_true", help="wygeneruj syntetyczny pelny skan i przetworz go")
     a = ap.parse_args()
     if a.demo:

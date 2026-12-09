@@ -15,8 +15,8 @@ where py >nul 2>nul && set PY=py -3
 )
 
 if "%~1"=="" (
-    %PY% "%~dp0pokoj.py" --pokaz --siatka
+    %PY% "%~dp0room.py" --pokaz --siatka
 ) else (
-    %PY% "%~dp0pokoj.py" "%~1" --pokaz --siatka
+    %PY% "%~dp0room.py" "%~1" --pokaz --siatka
 )
 pause
